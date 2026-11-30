@@ -1,0 +1,6 @@
+Menšie JPG obrázky adventného kalendára
+
+assets: zvieratká a ozdoby do 800 px, scény do 1200 px.
+printables: hotové tlačové predlohy do 1800 px.
+Pomer strán je zachovaný. JPG nepodporuje priehľadnosť, preto majú obrázky biele pozadie.
+Pôvodné súbory a kalendár zostali zachované. Na kvalitnú tlač môžete naďalej použiť pôvodné PDF.
