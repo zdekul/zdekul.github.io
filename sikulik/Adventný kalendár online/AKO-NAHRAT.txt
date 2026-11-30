@@ -1,9 +1,0 @@
-ADVENTNÝ KALENDÁR ONLINE
-
-1. Otvorte na GitHube existujúci priečinok adventny-kalendar.
-2. Nahrajte obsah tohto priečinka: index.html, všetky JS a CSS súbory a celé priečinky assets a printables. Existujúce súbory nahraďte.
-3. Nevytvárajte ďalší vnorený priečinok. index.html, assets a printables musia byť vedľa seba.
-4. Potvrďte Commit changes. Po dokončení GitHub Pages obnovte stránku cez Ctrl+F5.
-
-Táto verzia používa JPG obrázky. Nepotrebuje WebP ani PNG. PDF predlohy sú ponechané pre kvalitnú tlač. Čistenie čižmy používa číselnú masku tvaru vloženú v JavaScripte.
-Na nahratie nestačí samotný ZIP ani samotný index.html; nahrajte rozbalené súbory.
