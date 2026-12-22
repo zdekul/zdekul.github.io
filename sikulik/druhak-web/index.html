@@ -1,0 +1,311 @@
+<!doctype html><html lang="sk"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zimné prázdniny • 2. ročník</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f7f7;color:#143c50;font:17px/1.5 'Segoe UI',sans-serif}header{background:linear-gradient(#102d4c,#226079);position:relative;text-align:center;color:white;overflow:hidden;padding:32px 10px 103px}header svg{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max(100%,880px);height:120px}h1,h2{font-family:Georgia,serif;margin:5px 0;line-height:1.13}h1{font-size:clamp(36px,6vw,68px)}header small{color:#ffe19b;letter-spacing:3px;font-weight:bold}header p{margin:10px 0}main{max-width:1080px;margin:auto;padding:0 16px 40px}nav,aside{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:15px 0}progress{accent-color:#147767;width:140px;vertical-align:middle}#grid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;text-align:center}button,a{font:inherit;font-weight:650;cursor:pointer;border:none;background:#126659;color:white;padding:10px 16px;border-radius:14px;text-decoration:none}button:hover,a:hover{filter:brightness(1.09)}.day{position:relative;min-height:145px;border:1px solid #cedfe3;box-shadow:0 4px 0 #dce8ea;color:#21465b;background:white;padding:8px;display:flex;align-items:center;flex-direction:column;justify-content:center;line-height:1.2;gap:6px}.day:nth-child(3n){background:#fcece6}.day:nth-child(3n+1){background:#e2f2ef}.day.today,.day.done{background:#126659;color:white;border-color:#126659}.today{outline:3px solid #e6ac43;outline-offset:2px}.day b{font: bold 29px Georgia}.day small{font-size:13px}.day i{font:34px 'Segoe UI Emoji'}.day span{position:absolute;right:9px;top:10px;font-size:15px}.day[aria-disabled=true]{cursor:help}#note{text-align:center;min-height:28px;font-weight:600;margin:10px auto}dialog{border:none;border-radius:22px;width:min(760px,96%);color:inherit;padding:22px;max-height:92dvh}dialog::backdrop{background:#082c43bd}#close{float:right;padding:4px 13px;font-size:24px}h2{font-size:32px;margin:12px 0 20px}label,section{display:block;padding:12px;background:#eff6f6;border-radius:10px;margin:9px 0}input,textarea{font:inherit;accent-color:#126659}input[type=checkbox],input[type=radio]{width:20px;height:20px;vertical-align:middle}textarea,input[type=text]{display:block;width:100%;border:1px solid #98b9bd;border-radius:8px;padding:8px;margin-top:6px}canvas{width:100%;display:block;touch-action:none}article{overflow:auto;max-height:65vh;border:1px solid #ddd}#bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#bar button{padding:7px 12px}a,#close{background:#e5efef;color:#143c50}output{font-weight:bold}#stamp{color:#a44932;font-weight:bold}body.single main,body.single header,body.single #close,body.single aside{display:none}body.single dialog{position:static;max-height:none;margin:15px auto}
+@media(max-width:740px){#grid{grid-template-columns:repeat(3,1fr);gap:9px}#grid>strong,#grid>div{display:none}.day{min-height:127px}.day small{font-size:12px}.day span{right:4px;font-size:12px}dialog{padding:14px}header small{letter-spacing:1px}nav{justify-content:center}}
+@media print{body>*:not(dialog),button,aside,#bar,output{display:none!important}dialog[open],article{display:block;position:static;max-height:none!important;overflow:visible;width:100%;padding:0}canvas{width:auto!important;max-width:100%;max-height:235mm;margin:auto}article{break-inside:avoid;border:0}label,section{break-inside:avoid}textarea{height:65px}body{font-size:14px}}
+select{font:inherit;padding:5px;border:1px solid #85a9af;border-radius:8px;background:white;color:inherit;margin:3px 0}
+#sentence{font-size:21px;line-height:2.3}#sentence span{white-space:nowrap}#sentence select{padding:2px}
+#words{line-height:3.3;margin-bottom:12px}#words button,#work label button{background:#e2eef1;color:#174677;padding:5px 10px}
+#work label button{font-size:14px;margin-top:6px}
+#words [aria-pressed=true],.right{background:#146654;color:white}.retry{background:#ffdfb6;border:2px solid #ac510e}
+#analysis b{display:inline-block;min-width:95px}.paper{display:none}
+@media print{.paper{display:block}#practice{display:none}#examples,#back,#examples~label,#next{display:none}#sentence select{appearance:none;min-width:1em}}
+
+#mathQ{font-size:clamp(20px,4vw,27px);line-height:1.35;margin:10px 0}
+#mathForm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+#mathForm input{width:7em;padding:9px;border-radius:10px;border:1px solid #759da9;font-size:20px}
+#mathForm output{width:100%}
+#mathForm output:empty{display:none}
+#mathForm input[aria-invalid=true]{background:#ffdfb6}
+#mathStep article{max-height:none}
+@media print{#mathStep{display:none}.mathSheet{break-inside:avoid;padding:6px 0}.mathSheet div{height:44mm;background:linear-gradient(#c9dfea 1px,transparent 1px),linear-gradient(90deg,#c9dfea 1px,transparent 1px);background-size:7mm 7mm;print-color-adjust:exact;border:1px solid #c9dfea}}
+#story{font:20px/1.65 Georgia,serif}#story b{font:600 15px "Segoe UI",sans-serif;color:#146654;padding-right:6px}
+#story p,#reader{scroll-margin:15px}#jump{display:block;margin:10px 0}
+#reader{border-top:2px solid #c9dfea;padding:5px 0}#reader .choice{display:block;width:100%;margin:9px 0;text-align:left;background:#edf5f5;color:#15394a;border:1px solid #afcaca}
+#reader .choice.retry{background:#ffdfb6;text-decoration:line-through}#reader .choice.right{background:#146654;color:white}
+#reader button:disabled{cursor:default}#reader h3{margin:8px 0}#hint,#returnQ{background:#e2eef1;color:#174677}
+@media print{#reader{display:none}#story{font-size:15px;line-height:1.35}#story p{break-inside:avoid}#reader+.paper{break-before:page}}
+#pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#pairs button{font-size:clamp(24px,6vw,42px);padding:6px;aspect-ratio:1;background:#255474}#pairs button:disabled{background:#d9ece6}#work{font-size:19px}#story{font:21px/1.65 "Segoe UI",sans-serif}#reader .choice{padding:14px}#reader+.paper{break-before:auto}
+@media print{#pairs,#countPairs{display:none}#story{font-size:16px}}
+</style>
+<header><small>23. 12. 2026 &nbsp; ✦ &nbsp; 10. 1. 2027</small><h1>Zimné prázdniny</h1><p>2. ročník • Každý deň ťa čaká malé dobrodružstvo.</p>
+<svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><defs>
+<g id="tree"><path fill="#143f4b" d="M0 0L-19 38H-11L-28 66H28L11 38H19Z"/><path fill="#e1f4f7" d="M0 0L-16 32L0 25L16 32ZM-13 41L-24 60L0 51L24 60L13 41L0 35Z"/></g>
+<g id="house"><path fill="#cb5946" d="M0 40L38 4L76 40V88H0Z"/><path stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" d="M-4 42L38 3L80 42"/><path fill="#ffda87" d="M10 50h14v18H10ZM52 50h14v18H52ZM32 26h12v13H32Z"/><path fill="#653e36" d="M31 57h14v31H31Z"/></g></defs>
+<path fill="#96c7d5" d="M0 50Q270 130 500 75T900 65T1200 45V120H0Z"/>
+<use href="#tree" x="48" y="12"/><use href="#house" x="123" y="9"/><use href="#tree" x="220" y="31"/><use href="#tree" x="273" y="49"/><use href="#tree" x="890" y="38"/><use href="#house" x="950" y="16"/><use href="#tree" x="1050" y="6"/><use href="#tree" x="1110" y="33"/>
+<path fill="#f2f7f7" d="M0 67Q160 79 340 101T730 92T1200 65V120H0Z"/><g fill="white" id="snow"></g></svg></header>
+<main><nav><b>Moje okienka</b><div><progress max="19" value="0"></progress> <b id="score"></b></div></nav><div id="note" role=status></div><div id="grid"></div></main>
+<dialog><button id="close" aria-label="Zavrieť">×</button><div id="stamp"></div><h2></h2><div id="work"></div><aside><a id="save">Stiahnuť čistú aktivitu</a><button onclick="print()">Tlačiť / PDF</button><button id="finish">Mám hotovo ✓</button></aside></dialog>
+<script id="pack" type="application/json">{"only":null,"pics":{"1": "img/1.jpg", "2": "img/2.jpg", "3": "img/3.jpg", "10": "img/10.jpg", "11": "img/11.jpg", "13": "img/13.jpg", "14": "img/14.jpg"}}</script>
+<script>
+const days=[
+["🧹", "Malý pomocník", "Vyber si dve úlohy. Keď ich splníš, označ ich.", "Odlož hračky.|Ulož knihy na poličku.|Priprav obrúsky na stôl.|Pomôž doma s upratovaním."],
+["🕯️", "Štedrý večer", "Ozdob guľu na pohľadnici. Potom poteš blízkych milým slovom.", "Povedz, čo sa ti páčilo minulé Vianoce.|Poďakuj niekomu za pomoc.|Zaželaj niekomu krásne sviatky.", "Moje prianie"],
+["🎅", "Mikuláš", "Vyfarbi obrázky a splň úlohy v trojuholníkoch. Na papieri môžeš s dospelým poskladať Mikuláša podľa návodu."],
+["🎭", "Hádaj, čo robím", "Hraj s niekým doma. Vyber si kartičku alebo si ju vylosuj. Skry ju a ukáž pohyb bez slov. Kto uhádne, čo robíš?"],
+["🎁", "Zimné pexeso", "Otoč dve karty. Ak sú rovnaké, ostanú otočené. Nájdeš všetkých šesť dvojíc?"],
+["🧮", "Počítam do 20", "Sčítaj alebo odčítaj. Na štvorčeky si môžeš kresliť bodky.", null, null, ["6 + 3=9", "10 − 4=6", "12 + 5=17", "19 − 7=12", "8 + 5=13", "14 − 6=8", "9 + 7=16", "11 − 3=8", "7 + 8=15", "16 − 9=7", "Na vetve sedelo 8 vrabcov. Prileteli ešte 4. Koľko ich je spolu?=12", "Ema mala 15 hviezdičiek. Na okno nalepila 7. Koľko jej zostalo?=8"]],
+["✏️", "Hrám sa so slovami", "Počúvaj, ako znejú slová. Pri slabikách si pomôž tlieskaním. Vyber vždy jednu odpoveď."],
+["🏡", "U nás doma", "Človek a spoločnosť • Vyber správnu odpoveď. Čakajú ťa dni v týždni, rodina a prechádzka po obci."],
+['🎉','Rok v kocke','Silvestrovská hra pre celú rodinu. Hoď kockou a odpovedz na otázku s rovnakým číslom. Potom hrá ďalší.','1. Čo ťa tento rok rozosmialo?|2. Čo nové už vieš?|3. Ktorý výlet by si zopakoval alebo zopakovala?|4. Komu chceš poďakovať?|5. Čo ťa prekvapilo?|6. Ktorú pesničku si spolu zaspievate?'],
+["🌟", "Vitaj, 2027", "Povedz nahlas alebo napíš krátku odpoveď.", null, "Čo sa chcem naučiť?|Komu chcem pomôcť?"],
+["🎄", "Cesta stromčekom", "Nájdi štart hore na stromčeku. Prejdi prstom alebo myšou až do cieľa. Neprejdi cez stenu."],
+["🐶", "Kto je v škatuli?", "Vymaľuj šteniatko. Mašľu ozdob bodkami. Aké meno mu dáš?", null, "Moje šteniatko sa volá…"],
+["📖", "Stratená čiapka", "Čítaj pomaly, odsek po odseku. Potom skús 12 otázok. <button id=\"jump\">Prejsť k otázke ↓</button>"],
+["🦌", "Sobíkov šál", "Vyfarbi sobíka. Na šále striedaj dve farby. Do snehu dokresli malé stopy."],
+["🐾", "Zima v prírode", "Človek a príroda • Najprv odpovedz na otázky. Potom spoj rovnaké obrázky čiarami. Začni hornou mriežkou. Druhá je pre zvedavcov."],
+["🧤", "Moje rukavice", "Vyber si farbu. Ťukaj na štvorčeky ľavej rukavice. Sleduj, čo sa deje na pravej. Na papieri nakresli rovnaký vzor na obe rukavice."],
+["➕", "Počítam na snehu", "Napíš len výsledok. Ak chceš, počítaj na štvorčekoch.", null, null, ["10 + 8=18", "18 − 5=13", "9 + 4=13", "13 − 7=6", "6 + 8=14", "12 − 5=7", "8 + 9=17", "15 − 9=6", "7 + 6=13", "20 − 8=12", "Deti postavili 7 malých a 5 veľkých snehuliakov. Koľko ich postavili spolu?=12", "Na kopci bolo 14 detí. Domov odišlo 6 detí. Koľko ich zostalo na kopci?=8"]],
+["📚", "Čítam si", "Vyber si knižku. Čítaj 10 minút. Potom skús splniť tri úlohy.", "Prečítaj jednu vetu nahlas.|Povedz, o kom sa v knihe píše.|Nájdi slovo, ktoré má dve slabiky.", "Moja knižka sa volá…"],
+['🎒','Pokojný návrat','Dopraj si pokojný deň. Večer už budeš mať všetko pripravené.','Prečítaj si kúsok obľúbenej knihy.|Podľa rozvrhu si zbaľ učebnice a zošity.|Skontroluj peračník, prezuvky a úbor.|Priprav si oblečenie a fľašu na ráno.|Oddýchni si na prechádzke alebo pri hudbe.|Nastav si budík a choď včas spať.','Na čo sa v škole tešíš?']
+]
+const $=s=>document.querySelector(s),dlg=$('dialog'),{only,pics}=JSON.parse($('#pack').textContent),src=document.documentElement.cloneNode(true)
+const date=i=>new Date(Date.UTC(2026,11,23+i)),key=i=>date(i).toISOString().slice(0,10),today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Bratislava'}),names='Po Ut St Št Pi So Ne'.split(' '),label=i=>names[(i+2)%7]+' '+date(i).getUTCDate()+'. '+(i<9?12:1)+'.'
+let done=[],url
+try{done=JSON.parse(localStorage.druhak2627||'[]')}catch{}
+function render(){
+let t=today(),n=days.findIndex((_,i)=>key(i)>t)
+$('#note').textContent=n===0?'Prvé okienko sa otvorí 23. decembra.':n<0?'Všetky okienka sú otvorené.':('Dnes je '+label(n-1)+' • '+days[n-1][1])
+$('#grid').innerHTML=names.map(x=>'<strong>'+x+'</strong>').join('')+'<div></div><div></div>'
+days.forEach(([icon,title],i)=>{
+let b=document.createElement('button'),locked=key(i)>t
+b.className='day '+(done.includes(i)?'done ': '')+(key(i)===t?'today':'')
+b.setAttribute('aria-disabled',locked)
+b.innerHTML='<span>'+(locked?'🔒':done.includes(i)?'✓':'')+'</span><b>'+date(i).getUTCDate()+'.</b><small>'+(i<9?'dec':'jan')+'</small><i>'+icon+'</i><small>'+title+'</small>'
+b.title=label(i);b.onclick=()=>key(i)>today()?$('#note').textContent='Toto okienko sa otvorí '+label(i):openDay(i)
+$('#grid').append(b)})
+$('progress').value=done.length;$('#score').textContent=done.length+' / 19'
+}
+function openDay(i){
+let [icon,title,intro,list,fields,quiz]=days[i],w=$('#work')
+$('#stamp').textContent=label(i)+' '+date(i).getUTCFullYear()
+$('h2').textContent=icon+' '+title
+w.innerHTML='<p>'+intro+'</p>'
+function add(html){w.insertAdjacentHTML('beforeend',html)}
+if(list)list.split('|').forEach(x=>add('<label><input type=checkbox> '+x+'</label>'))
+if(fields)fields.split('|').forEach(x=>add('<label>'+x+'<textarea rows=2></textarea></label>'))
+if(i===4)pairs(add)
+if(i===3||i===8){
+add('<button id="roll">'+(i===3?'Losovať scénku':'Hodiť kockou')+'</button> <button id="hide">Skryť</button><section id="card" aria-live="polite">?</section>')
+let cards=list?.split('|')||'Staviam snehuliaka|Zdobím stromček|Vaľkám cesto|Pijem horúce kakao|Lyžujem sa|Hádžem snehové gule|Rozbaľujem darček|Ochutnávam šalát'.split('|')
+$('#roll').onclick=()=>{$('#card').textContent=cards[Math.floor(Math.random()*cards.length)];if(i===3)$('article').hidden=true}
+$('#hide').onclick=()=>$('#card').textContent='?'}
+$('#finish').hidden=[5,6,7,12,14,16].includes(i)
+if(banks[i])reading(add,i)
+if(i===5||i===16)mathPractice(i,quiz,add)
+else if(pics[i]||i===15){
+if(i===14)add('<h3>Spoj dvojice</h3><p>Choď po políčkach hore, dole alebo do strán. Čiary sa nesmú križovať. Každej dvojici vyber inú farbu.</p>')
+if(i===3)add('<button id="cards">Ukázať alebo skryť kartičky</button>')
+draw(i,add)
+if(i===3)$('#cards').onclick=()=>$('article').hidden=!$('article').hidden
+}
+if(only===null){
+const link=$('#save'),token=Symbol()
+link.token=token;link.removeAttribute('href');link.textContent='Pripravujem aktivitu…'
+function makeFile(image){
+if(link.token!==token)return
+link.textContent='Stiahnuť čistú aktivitu'
+let copy=src.cloneNode(true)
+copy.querySelector('#pack').textContent=JSON.stringify({only:i,pics:{[i]:image}})
+if(url)URL.revokeObjectURL(url)
+url=URL.createObjectURL(new Blob(['<!doctype html>'+copy.outerHTML],{type:'text/html;charset=utf-8'}))
+$('#save').href=url;$('#save').download=key(i)+'.html';$('#save').title='Samostatná aktivita bez vyplnených odpovedí'
+}
+if(!pics[i])makeFile()
+else fetch(pics[i]).then(r=>{if(!r.ok)throw Error();return r.blob()}).then(b=>{let reader=new FileReader();reader.onload=()=>makeFile(reader.result);reader.readAsDataURL(b)}).catch(()=>{if(link.token===token){link.textContent='Stiahnuť obrázok';link.href=pics[i];link.download=key(i)+'.jpg'}})
+$('#finish').onclick=()=>{if(!done.includes(i))done.push(i);try{localStorage.druhak2627=JSON.stringify(done)}catch{}dlg.close();render()}
+dlg.showModal()}else dlg.show()
+dlg.scrollTop=0
+}
+function pairs(add){
+add('<div id="pairs"></div><p id="countPairs" role="status"></p><button id="restart">Hrať znova</button>')
+let icons=Array.from('🎁🧤🎄🛷⛄🦊'),first=null,wait=false,n=0
+add('<div class="paper">Vystrihni kartičky a otoč ich obrázkom nadol.<div style="display:grid;grid-template-columns:repeat(4,1fr)">'+icons.concat(icons).map(x=>'<div style="border:1px dashed #555;text-align:center;font-size:36px;padding:15px">'+x+'</div>').join('')+'</div></div>')
+function start(){
+let box=$('#pairs'),score=$('#countPairs')
+box.innerHTML='';first=null;n=0;score.textContent='Nájdené dvojice 0 / 6'
+let arr=icons.concat(icons)
+for(let k=11;k>0;k--){let j=Math.floor(Math.random()*(k+1));[arr[k],arr[j]]=[arr[j],arr[k]]}
+arr.forEach((x,j)=>{let b=document.createElement('button');b.textContent='?';b.setAttribute('aria-label','Karta '+(j+1))
+b.onclick=()=>{
+if(wait||b===first)return
+b.textContent=x
+if(!first){first=b;return}
+if(first.textContent===x){first.disabled=b.disabled=true;first=null;n++;score.textContent=n===6?'Výborne! Našli sa všetky dvojice.':'Nájdené dvojice '+n+' / 6'}
+else{wait=true;setTimeout(()=>{b.textContent=first.textContent='?';first=null;wait=false},950)}
+}
+box.append(b)})
+}
+$('#restart').onclick=()=>{if(!wait)start()};start()
+}
+const banks={
+6:[
+['Ktoré slovo sa začína na rovnakú hlásku ako zima?','zajac','sane','mráz'],
+['Čo počuješ na konci slova nos?','s','n','o'],
+['V ktorom slove je dlhá samohláska?','mráz','vlak','dom'],
+['Ktoré slovo má mäkčeň?','čiapka','kabát','sane'],
+['Ako rozdelíš slovo zima na slabiky?','zi-ma','zim-a','z-ima'],
+['Koľko slabík počuješ v slove rukavice?','4','2','3'],
+['Ktoré slovo má iba jednu slabiku?','les','líška','stromček'],
+['Ktoré slovo sa rýmuje so slovom mačka?','kačka','myška','lopta'],
+['Ako napíšeš meno dievčatka?','Zuzka','zuzka','zuZka'],
+['Čo patrí na koniec otázky „Kde sú sane“?','?','.',','],
+['Ktorá veta je napísaná správne?','Ema má šál.','ema má šál.','Ema má šál'],
+['Ktorá veta hovorí o včerajšku?','Včera snežilo.','Dnes sneží.','Zajtra bude snežiť.']
+],
+7:[
+['Dnes je streda. Aký deň bude zajtra?','Štvrtok.','Utorok.','Piatok.'],
+['Ktorý mesiac nasleduje po decembri?','Január.','November.','Február.'],
+['Kde si môžeš požičať knihu a potom ju vrátiť?','V knižnici.','Na pošte.','V pekárni.'],
+['Kam pôjdeš poslať pohľadnicu?','Na poštu.','Do školy.','Na ihrisko.'],
+['Mama má sestru. Kto je to pre teba?','Teta.','Babka.','Sestra.'],
+['Kto je otec tvojho otca?','Dedko.','Brat.','Strýko.'],
+['Zľava doprava vidíš školu, park a poštu. Čo je uprostred?','Park.','Škola.','Pošta.'],
+['Na obrázku sú zľava 🏠 🌲 🏫. Čo je vpravo od stromu?','Škola.','Dom.','Strom.'],
+['V autobuse niekto zabudol rukavice. Čo urobíš?','Poviem to vodičovi pri vystupovaní.','Schovám ich pod sedadlo.','Vezmem si ich domov.'],
+['Kamarát je nový v triede. Ako mu pomôžeš?','Ukážem mu, kde máme šatňu.','Schovám mu tašku.','Nechám ho blúdiť.']
+],
+12:[
+['Kam išiel Tomáš s mamou?','Do parku.','Do školy.','Na poštu.',1],
+['Akú farbu mali sane?','Modrú.','Žltú.','Zelenú.',1],
+['Kde ležala čiapka?','Pod lavičkou.','Na strome.','Na plote.',2],
+['Čo bolo vyšité na čiapke?','Biely zajac.','Čierny kocúr.','Modrý vták.',2],
+['Prečo sa Tomáš rozhliadol?','Chcel nájsť majiteľa čiapky.','Hľadal svoje sane.','Chcel zbadať živého zajaca.',2],
+['Čo robilo dievčatko pri bráne?','Pozeralo sa do snehu.','Stavalo snehuliaka.','Kŕmilo vtáky.',3],
+['Ako Tomáš zistil, že čiapka patrí dievčatku?','Dievčatko ju opísalo, hoci ju nevidelo.','Malo na nej napísané meno.','Povedala mu to mama.',3],
+['Kto čiapku uplietol?','Babka.','Mama.','Tomáš.',4],
+['Čo sa stalo ako prvé?','Tomáš našiel čiapku.','Dievčatko sa poďakovalo.','Deti sa spolu sánkovali.',2],
+['Čo urobili deti na konci príbehu?','Spolu sa sánkovali.','Odišli do knižnice.','Hľadali ďalšiu čiapku.',4],
+['Aký bol Tomáš?','Ochotný pomôcť.','Sebec, ktorý si všetko nechá.','Nevšímavý.',3],
+['Čo znamená, že sa dievčatku rozžiarili oči?','Veľmi sa potešilo.','Zaspalo.','Začalo sa báť.',4]
+],
+14:[
+['Čo zostane v miske, keď sa sneh v teple roztopí?','Voda.','Piesok.','Soľ.'],
+['Čo sa stane s vodou v mláke, keď dlho silno mrzne?','Zmení sa na ľad.','Zmení sa na hlinu.','Začne vrieť.'],
+['Ktorý strom má aj v zime zelené ihličie?','Smrek.','Jabloň.','Breza.'],
+['Ktoré zviera má perie?','Sýkorka.','Líška.','Zajac.'],
+['Ktoré zviera prespí zimu v úkryte?','Jež.','Srna.','Líška.'],
+['Čím je pokryté telo líšky?','Srsťou.','Perím.','Šupinami.'],
+['Čo patrí medzi živé súčasti prírody?','Borovica.','Kameň.','Sneh.'],
+['Ktorým zmyslom počuješ spev vtáka?','Sluchom.','Čuchom.','Zrakom.'],
+['Čo zanechá zajac pri skákaní v čerstvom snehu?','Stopy labiek.','Odtlačky kolies.','Stopy kopýt.'],
+['Ako môžeš pozorovať zviera bez toho, aby si ho vyplašil?','Potichu z diaľky.','Budem za ním utekať.','Hlasno zatlieskam.']
+]}
+const position={}
+function reading(add,i){
+const paragraphs=i===12?[
+'Ráno napadol sneh. Tomáš vytiahol modré sane. S mamou išiel do parku. Na kopci už bolo veľa detí.',
+'Pod lavičkou ležala žltá čiapka. Na nej bol vyšitý biely zajac. Tomáš ju zdvihol a rozhliadol sa. Komu asi patrí?',
+'Pri bráne stálo dievčatko. Smutne pozeralo do snehu. Tomáš držal čiapku za chrbtom. „Čo hľadáš?“ spýtal sa. „Žltú čiapku s bielym zajacom,“ povedalo dievčatko.',
+'Tomáš jej podal čiapku. Dievčatku sa rozžiarili oči. „Ďakujem! Uplietla mi ju babka. Ja som Katka. Pôjdeme sa spolu sánkovať?“ Tomáš prikývol. O chvíľu sa už obaja smiali na modrých saniach.'
+]:[]
+const qs=banks[i]
+add('<div id="story">'+paragraphs.map((p,j)=>'<p id="para'+(j+1)+'"><b>'+(j+1)+'</b> '+p+'</p>').join('')+'</div><div id="reader"></div><div class="paper">'+qs.map(([q],j)=>'<div style="break-inside:avoid"><p><b>'+(j+1)+'. '+q+'</b></p>'+qs[j].slice(1,4).sort(()=>Math.random()-.5).map(x=>'□ '+x).join('　')+'</div>').join('')+'</div>')
+let j=position[i]||0,box=$('#reader')
+function go(el){el.scrollIntoView({block:'start'})}
+function show(){
+let [q,a,b,c,hint]=qs[j],opts=[a,b,c]
+for(let k=2;k>0;k--){let r=Math.floor(Math.random()*(k+1));[opts[k],opts[r]]=[opts[r],opts[k]]}
+box.innerHTML='<nav><b>Otázka '+(j+1)+' z '+qs.length+'</b><progress value="'+j+'" max="'+qs.length+'"></progress></nav><h3>'+q+'</h3>'+opts.map(s=>'<button class="choice">'+s+'</button>').join('')+'<p role="status"></p><button id="hint">Pozrieť odsek '+hint+' ↑</button> <button id="more" hidden>Ďalšia otázka →</button>'
+$('#hint').hidden=!hint;$('#hint').onclick=()=>{
+$('#returnQ')?.remove()
+let p=$('#para'+hint)
+p.insertAdjacentHTML('afterend','<button id="returnQ">Späť k otázke ↓</button>')
+$('#returnQ').onclick=()=>go(box);go(p)
+}
+let choices=box.querySelectorAll('.choice')
+choices.forEach(btn=>btn.onclick=()=>{
+let status=box.querySelector('[role=status]')
+btn.disabled=true
+if(btn.textContent!==a){btn.classList.add('retry');status.textContent=hint?'Skús to ešte raz. Pomôže ti odsek '+hint+'.':'Skús to ešte raz.';return}
+btn.classList.add('right');choices.forEach(b=>b.disabled=true)
+$('#returnQ')?.remove();$('#hint').hidden=true
+box.querySelector('progress').value=j+1
+let last=j+1===qs.length
+position[i]=last?0:j+1
+status.textContent=last?'Výborne! Všetky odpovede sú správne.':'✓ Správne!'
+$('#more').hidden=false
+if(last){$('#finish').hidden=false;$('#more').textContent='Skúsiť znova'}
+$('#more').onclick=()=>{j=position[i];$('#finish').hidden=true;show();go(last&&i===12?$('#story'):box)}
+$('#more').focus()
+})
+}
+show()
+if(i===12)$('#jump').onclick=()=>go(box)
+}
+
+const mathProgress={}
+function mathPractice(i,quiz,add){
+add('<div id="mathStep"></div><div class="paper">'+quiz.map((q,j)=>'<div class="mathSheet"><b>'+(j+1)+'. '+q.split('=')[0]+'</b> ________<div></div></div>').join('')+'</div>')
+const box=$('#mathStep')
+let j=mathProgress[i]||0
+function show(){
+let [question,answer]=quiz[j].split('=')
+box.innerHTML='<b>Úloha '+(j+1)+' z '+quiz.length+'</b> <progress max="'+quiz.length+'" value="'+j+'"></progress><h3 id="mathQ"></h3><form id="mathForm"><input aria-label="Výsledok" placeholder="Výsledok" inputmode="numeric" autocomplete="off"><button type="submit">Skontrolovať</button><output aria-live="polite"></output></form><b>Pomocné výpočty</b>'
+$('#mathQ').textContent=question
+draw(i,html=>box.insertAdjacentHTML('beforeend',html))
+const form=$('#mathForm'),input=form.querySelector('input'),status=form.querySelector('output'),btn=form.querySelector('button')
+input.oninput=()=>{status.textContent='';input.removeAttribute('aria-invalid')}
+form.onsubmit=e=>{
+e.preventDefault()
+if(input.readOnly){
+if(j+1===quiz.length){j=0;$('#finish').hidden=true}else j++
+mathProgress[i]=j
+show()
+if(only===null)dlg.scrollTop=0
+else box.scrollIntoView({block:'start'})
+return
+}
+if(input.value.replace(/\s/g,'')!==answer){
+input.setAttribute('aria-invalid','true')
+status.textContent=input.value.trim()?'Skús to znova. Pomocný výpočet zostal na ploche.':'Najprv napíš výsledok.'
+input.focus();input.select();return
+}
+input.readOnly=true
+box.querySelector('progress').value=j+1
+const last=j+1===quiz.length
+mathProgress[i]=last?0:j+1
+btn.textContent=last?'Precvičiť znova':'Ďalšia úloha →'
+status.textContent=last?'Výborne! Všetkých '+quiz.length+' úloh máš správne.':'✓ Správne!'
+if(last)$('#finish').hidden=false
+btn.focus()
+}
+}
+show()
+}
+function draw(i,add){
+add('<div id="bar"><input type=color value="#de334d" aria-label="Farba"><input aria-label="Hrúbka" type=range min=3 max=55 value=9 style="width:80px"><button id="undo">Späť</button><button id="clear">Odznova</button><button id="zoom">Zväčšiť</button><button id="png">Uložiť JPG</button></div><article><canvas></canvas></article>')
+let c=$('canvas'),ctx=c.getContext('2d'),img=new Image,lines=[],active=false
+function paint(){
+ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height)
+if(i===5||i===16){
+ctx.strokeStyle='#c9dfea';ctx.lineWidth=1
+for(let x=0;x<c.width;x+=100)for(let y=0;y<c.height;y+=100)ctx.strokeRect(x,y,100,100)
+}else if(i!==15)ctx.drawImage(img,0,0)
+else for(let y=0;y<10;y++)for(let x=0;x<8;x++)if(cell(x,y))for(let j of [x,16-x]){ctx.strokeStyle='#7fa4ad';ctx.lineWidth=2;ctx.strokeRect(j*40,y*40,40,40)}
+for(let [color,size,points] of lines){
+ctx.strokeStyle=ctx.fillStyle=color;ctx.lineWidth=size;ctx.lineCap=ctx.lineJoin='round'
+if(i===15){let [x,y]=points[0];for(let j of [x,16-x])ctx.fillRect(j*40+1,y*40+1,38,38)}
+else{ctx.beginPath();for(let [x,y] of points)ctx.lineTo(x,y);ctx.stroke()}}}
+function cell(x,y){return ['00111000','01111100','11111110','11111110','11111110','11111111','11111111','01111110','01111100','01111100'][y]?.[x]==='1'}
+if(i===5||i===16){c.width=1200;c.height=600;$('input[type=color]').value='#174677';$('input[type=range]').value=5;c.setAttribute('aria-label','Štvorčekový papier na pomocné výpočty');paint()}else if(i===15){c.width=680;c.height=400;paint()}else{img.onload=()=>{c.width=img.width;c.height=img.height;paint()};img.src=pics[i]}
+function pos(e){let r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
+c.onpointerdown=e=>{let [x,y]=pos(e)
+if(i===15){x=Math.floor(x/40);y=Math.floor(y/40);if(!cell(x,y))return}
+else{active=true;c.setPointerCapture(e.pointerId)}
+lines.push([$('input[type=color]').value,+$('input[type=range]').value,[[x,y],[x+.01,y]]]);paint()}
+c.onpointermove=e=>{if(active){lines.at(-1)[2].push(pos(e));paint()}}
+c.onlostpointercapture=()=>active=false
+$('#undo').onclick=()=>{lines.pop();paint()};$('#clear').onclick=()=>{lines=[];paint()}
+$('#zoom').onclick=e=>{c.style.width=c.style.width?'':'200%';e.target.textContent=c.style.width?'Zmenšiť':'Zväčšiť'}
+$('#png').onclick=()=>{let a=document.createElement('a');a.download=key(i)+'.jpg';a.href=c.toDataURL('image/jpeg',0.86);a.click()}
+}
+$('#close').onclick=()=>dlg.close()
+if(only===null){
+$('#snow').innerHTML=Array.from({length:95},()=>'<circle cx="'+Math.random()*1200+'" cy="'+Math.random()*95+'" r="'+(1+Math.random()*2)+'"/>').join('')
+render();let last=today();setInterval(()=>{if(last!==today()){last=today();render()}},10000)
+}else{document.body.className='single';openDay(only)}
+</script></html>
+
+
