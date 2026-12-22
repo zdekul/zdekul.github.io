@@ -1,0 +1,333 @@
+<!doctype html><html lang="sk"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Expedícia Sever 6 • 6. ročník</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f7f7;color:#143c50;font:17px/1.5 'Segoe UI',sans-serif}header{background:linear-gradient(#102d4c,#226079);position:relative;text-align:center;color:white;overflow:hidden;padding:32px 10px 103px}header svg{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max(100%,880px);height:120px}h1,h2{font-family:Georgia,serif;margin:5px 0;line-height:1.13}h1{font-size:clamp(36px,6vw,68px)}header small{color:#ffe19b;letter-spacing:3px;font-weight:bold}header p{margin:10px 0}main{max-width:1080px;margin:auto;padding:0 16px 40px}nav,aside{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:15px 0}progress{accent-color:#147767;width:140px;vertical-align:middle}#grid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;text-align:center}button,a{font:inherit;font-weight:650;cursor:pointer;border:none;background:#126659;color:white;padding:10px 16px;border-radius:14px;text-decoration:none}button:hover,a:hover{filter:brightness(1.09)}.day{position:relative;min-height:145px;border:1px solid #cedfe3;box-shadow:0 4px 0 #dce8ea;color:#21465b;background:white;padding:8px;display:flex;align-items:center;flex-direction:column;justify-content:center;line-height:1.2;gap:6px}.day:nth-child(3n){background:#fcece6}.day:nth-child(3n+1){background:#e2f2ef}.day.today,.day.done{background:#126659;color:white;border-color:#126659}.today{outline:3px solid #e6ac43;outline-offset:2px}.day b{font: bold 29px Georgia}.day small{font-size:13px}.day i{font:34px 'Segoe UI Emoji'}.day span{position:absolute;right:9px;top:10px;font-size:15px}.day[aria-disabled=true]{cursor:help}#note{text-align:center;min-height:28px;font-weight:600;margin:10px auto}dialog{border:none;border-radius:22px;width:min(760px,96%);color:inherit;padding:22px;max-height:92dvh}dialog::backdrop{background:#082c43bd}#close{float:right;padding:4px 13px;font-size:24px}h2{font-size:32px;margin:12px 0 20px}label,section{display:block;padding:12px;background:#eff6f6;border-radius:10px;margin:9px 0}input,textarea{font:inherit;accent-color:#126659}input[type=checkbox],input[type=radio]{width:20px;height:20px;vertical-align:middle}textarea,input[type=text]{display:block;width:100%;border:1px solid #98b9bd;border-radius:8px;padding:8px;margin-top:6px}canvas{width:100%;display:block;touch-action:none}article{overflow:auto;max-height:65vh;border:1px solid #ddd}#bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#bar button{padding:7px 12px}a,#close{background:#e5efef;color:#143c50}output{font-weight:bold}#stamp{color:#a44932;font-weight:bold}body.single main,body.single header,body.single #close,body.single aside{display:none}body.single dialog{position:static;max-height:none;margin:15px auto}
+@media(max-width:740px){#grid{grid-template-columns:repeat(3,1fr);gap:9px}#grid>strong,#grid>div{display:none}.day{min-height:127px}.day small{font-size:12px}.day span{right:4px;font-size:12px}dialog{padding:14px}header small{letter-spacing:1px}nav{justify-content:center}}
+@media print{body>*:not(dialog),button,aside,#bar,output{display:none!important}dialog[open],article{display:block;position:static;max-height:none!important;overflow:visible;width:100%;padding:0}canvas{width:auto!important;max-width:100%;max-height:235mm;margin:auto}article{break-inside:avoid;border:0}label,section{break-inside:avoid}textarea{height:65px}body{font-size:14px}}
+select{font:inherit;padding:5px;border:1px solid #85a9af;border-radius:8px;background:white;color:inherit;margin:3px 0}
+#sentence{font-size:21px;line-height:2.3}#sentence span{white-space:nowrap}#sentence select{padding:2px}
+#words{line-height:3.3;margin-bottom:12px}#words button,#work label button{background:#e2eef1;color:#174677;padding:5px 10px}
+#work label button{font-size:14px;margin-top:6px}
+#words [aria-pressed=true],.right{background:#146654;color:white}.retry{background:#ffdfb6;border:2px solid #ac510e}
+#analysis b{display:inline-block;min-width:95px}.paper{display:none}
+@media print{.paper{display:block}#practice{display:none}#examples,#back,#examples~label,#next{display:none}#sentence select{appearance:none;min-width:1em}}
+
+#mathQ{font-size:clamp(20px,4vw,27px);line-height:1.35;margin:10px 0}
+#mathForm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+#mathForm input{width:7em;padding:9px;border-radius:10px;border:1px solid #759da9;font-size:20px}
+#mathForm output{width:100%}
+#mathForm output:empty{display:none}
+#mathForm input[aria-invalid=true]{background:#ffdfb6}
+#mathStep article{max-height:none}
+@media print{#mathStep{display:none}.mathSheet{break-inside:avoid;padding:6px 0}.mathSheet div{height:44mm;background:linear-gradient(#c9dfea 1px,transparent 1px),linear-gradient(90deg,#c9dfea 1px,transparent 1px);background-size:7mm 7mm;print-color-adjust:exact;border:1px solid #c9dfea}}
+#story{font:20px/1.65 Georgia,serif}#story b{font:600 15px "Segoe UI",sans-serif;color:#146654;padding-right:6px}
+#story p,#reader{scroll-margin:15px}#jump{display:block;margin:10px 0}
+#reader{border-top:2px solid #c9dfea;padding:5px 0}#reader .choice{display:block;width:100%;margin:9px 0;text-align:left;background:#edf5f5;color:#15394a;border:1px solid #afcaca}
+#reader .choice.retry{background:#ffdfb6;text-decoration:line-through}#reader .choice.right{background:#146654;color:white}
+#reader button:disabled{cursor:default}#reader h3{margin:8px 0}#hint,#returnQ{background:#e2eef1;color:#174677}
+@media print{#reader{display:none}#story{font-size:15px;line-height:1.35}#story p{break-inside:avoid}#reader+.paper{break-before:page}}
+#pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#pairs button{font-size:clamp(24px,6vw,42px);padding:6px;aspect-ratio:1;background:#255474}#pairs button:disabled{background:#d9ece6}#work{font-size:19px}#story{font:21px/1.65 "Segoe UI",sans-serif}#reader .choice{padding:14px}#reader+.paper{break-before:auto}
+@media print{#pairs,#countPairs{display:none}#story{font-size:16px}}
+header{background:radial-gradient(ellipse at 70% 125%,#369a99,transparent 58%),linear-gradient(120deg,#101934,#244268)}
+header h1{font-family:"Segoe UI",sans-serif;letter-spacing:-.04em}header small{color:#8cf1d8}
+.day:nth-child(3n){background:#e8eaf9}.day:nth-child(3n+1){background:#fff1cf}.day.today,.day.done{background:#176166}
+#lights,#badge{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:min(100%,305px);margin:18px auto}
+#lights button,#badge button{aspect-ratio:1;background:#142943;color:white;padding:0;font-size:33px}
+#lights [aria-pressed=true]{background:#ffd264;color:#142943}
+#badge{grid-template-columns:repeat(12,1fr);gap:1px;width:min(100%,450px)}
+#badge button{border-radius:1px}#inks{text-align:center}#inks button{border:2px solid #59849a;width:45px;height:45px;padding:0;vertical-align:middle;color:#12213a;text-shadow:0 0 3px white}
+#safe input{letter-spacing:5px;font-size:24px;margin-bottom:12px}#story{font:19px/1.65 Georgia,serif}details{margin:12px auto}
+@media print{#lights button,#badge button{display:block!important;border:1px solid #888;print-color-adjust:exact}#lights button{color:black;background:white}#badge button{background:white}details{display:none}}
+</style>
+<header><small>23. 12. 2026 &nbsp; ✦ &nbsp; 10. 1. 2027</small><h1>Expedícia Sever 6</h1><p>6. ročník • 19 dní na horskej stanici</p>
+<svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><defs>
+<g id="tree"><path fill="#143f4b" d="M0 0L-19 38H-11L-28 66H28L11 38H19Z"/><path fill="#e1f4f7" d="M0 0L-16 32L0 25L16 32ZM-13 41L-24 60L0 51L24 60L13 41L0 35Z"/></g>
+<g id="house"><path fill="#cb5946" d="M0 40L38 4L76 40V88H0Z"/><path stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" d="M-4 42L38 3L80 42"/><path fill="#ffda87" d="M10 50h14v18H10ZM52 50h14v18H52ZM32 26h12v13H32Z"/><path fill="#653e36" d="M31 57h14v31H31Z"/></g></defs>
+<path fill="#96c7d5" d="M0 50Q270 130 500 75T900 65T1200 45V120H0Z"/>
+<use href="#tree" x="48" y="12"/><use href="#house" x="123" y="9"/><use href="#tree" x="220" y="31"/><use href="#tree" x="273" y="49"/><use href="#tree" x="890" y="38"/><use href="#house" x="950" y="16"/><use href="#tree" x="1050" y="6"/><use href="#tree" x="1110" y="33"/>
+<path fill="#f2f7f7" d="M0 67Q160 79 340 101T730 92T1200 65V120H0Z"/><g fill="white" id="snow"></g></svg></header>
+<main><nav><b>Moje okienka</b><div><progress max="19" value="0"></progress> <b id="score"></b></div></nav><div id="note" role=status></div><div id="grid"></div></main>
+<dialog><button id="close" aria-label="Zavrieť">×</button><div id="stamp"></div><h2></h2><div id="work"></div><aside><a id="save">Stiahnuť čistú aktivitu</a><button onclick="print()">Tlačiť / PDF</button><button id="finish">Mám hotovo ✓</button></aside></dialog>
+<script id="pack" type="application/json">{"only":null,"pics":{"2": "img/2.jpg", "3": "img/3.jpg", "10": "img/10.jpg", "11": "img/11.jpg", "13": "img/13.jpg", "14": "img/14.jpg"}}</script>
+<script>
+const days=[
+["📋", "Základňa", "Pred odchodom na expedíciu daj doma veci do poriadku. Vyber tri úlohy a jednu z nich urob bez pripomínania.", "Uprac pracovný stôl.|Roztrieď papier a obaly.|Pomôž s vysávaním.|Priprav stôl na zajtra.|Prevezmi jednu úlohu od súrodenca."],
+["🕯️", "Rodinný archív", "Zisti, ako vyzerali Vianoce, keď mal niekto z dospelých toľko rokov ako ty.", "Vypočuj si spomienku.|Povedz niekomu, čo si na ňom vážiš.|Zaželaj pekné sviatky niekomu, kto dnes nie je pri stole.", "Čo sa v našej rodine zachovalo?|Ktorý nový zvyk by som zaviedol?"],
+["❄️", "Vločková trasa", "Prejdi bludiskom v tvare vločky. Najskôr skús očami odhaliť dve slepé uličky. Potom vyznač cestu od štartu do cieľa."],
+["🔗", "Spleť trás", "Spoj rovnaké symboly v hornej mriežke. Pohybuj sa iba vodorovne a zvislo. Cesty sa nesmú pretínať ani zdieľať políčko. Druhú mriežku môže riešiť súrodenec."],
+["💡", "Výpadok prúdu", "Rozsvieť všetkých deväť svetiel. Stlačením prepneš vybrané svetlo aj jeho susedov hore, dole, vľavo a vpravo. Dokážeš to na tri ťahy?"],
+["🧮", "Zásoby na chate", "Poradie operácií, násobky a delitele. Píš iba čísla. Na výpočty máš štvorčekový papier.", null, null, ["72 − 6 × 8=24", "(72 − 6) × 8=528", "144 : 12 + 7 × 3=33", "360 : (5 × 9)=8", "Najmenší spoločný násobok čísel 6 a 8=24", "Najväčší spoločný deliteľ čísel 36 a 48=12", "Koľko kladných deliteľov má číslo 18?=6", "Akú najmenšiu číslicu vložíš namiesto □, aby bolo číslo 4□2 deliteľné deviatimi?=3", "Zvyšok po delení 157 číslom 12=1", "Koľko prvočísel je medzi 10 a 20?=4", "Z 36 jabĺk a 60 tyčiniek priprav čo najviac rovnakých balíčkov bez zvyšku. Koľko balíčkov vznikne?=12", "Dva signály blikajú každých 12 a 18 sekúnd. Teraz blikli naraz. O koľko sekúnd sa to prvýkrát zopakuje?=36"]],
+["🖋️", "Redakcia denníka", "Skontroluj jazyk záznamov z výpravy. Rozlíš slovné druhy, gramatické tvary a obrazné pomenovania."],
+["🧭", "Bez navigácie", "Od mapy horského chodníka až po Afriku. Pozorne čítaj mierku a sleduj svetové strany."],
+["🎲", "Silvestrové štúdio", "Hoď virtuálnou kockou. Na odpoveď máš jednu minútu. Potom vyber ďalšieho člena rodiny.", "1. Ktorá príhoda by bola dobrým filmom?|2. Čo si sa naučil z chyby?|3. Koho by si nominoval na pomocníka roka a prečo?|4. Ktorý deň by si si zopakoval?|5. Čo ťa tento rok najviac prekvapilo?|6. Vymysli titulok pre váš rodinný rok."],
+["🚀", "Projekt 2027", "Vyber si jednu schopnosť, ktorú chceš získať. Naplánuj malý pokus na prvých sedem dní.", null, "Čo chcem vedieť?|Čo skúsim zajtra počas desiatich minút?|Ako po týždni zistím, že som sa zlepšil?"],
+["🌀", "Časový labyrint", "V kruhovom bludisku postupuj od štartu k cieľu. Skús najprv inú farbu od cieľa a potom obe trasy spoj."],
+["🦊", "Líška v súmraku", "Použi najviac štyri farby. Skús vytvoriť dojem, že svetlo prichádza sprava. Ktorá strana pňa bude tmavšia?"],
+["🔎", "Svitanie o 18.12?", "Prečítaj príbeh a odhaľ chybu na fotografii. Čaká ťa 12 otázok. <button id=\"jump\">Prejsť k otázke ↓</button>"],
+["🏔️", "Svet v guli", "Premeň chalúpku v snehovej guli na stanicu Sever 6. Dokresli anténu, súhvezdie a vlastný symbol výpravy."],
+["🔬", "Terénny výskum", "Rozlíš pozorovania od domnienok. Po desiatich otázkach prepoj dvojice symbolov na dvoch mapách."],
+["🎨", "Znak výpravy", "Navrhni znak stanice na mriežke 12 × 12. Skús vyfarbiť presne tretinu políčok. Tmavá farba slúži ako guma. Znak si môžeš uložiť."],
+["📐", "Merania v teréne", "Počítaj s desatinnými číslami. Zapíš iba výsledok bez jednotky. Môžeš použiť čiarku alebo bodku.", null, null, ["4,7 + 3,85=8.55", "12 − 4,68=7.32", "0,9 + 0,09 + 0,009=0.999", "3,45 × 10=34.5", "62,5 : 100=0.625", "Zaokrúhli 17,856 na stotiny.=17.86", "Koľko metrov je 2,075 km?=2075", "Vyjadri 850 g v kilogramoch.=0.85", "Koľko minút uplynie od 8.47 do 10.12?=85", "Aký obvod v metroch má obdĺžnik so stranami 4,5 m a 3,2 m?=15.4", "V nádrži je 15 litrov vody. Odoberieš 3,75 litra a potom 2,8 litra. Koľko litrov zostane?=8.45", "Trasa meria 12 km. Prvý úsek má 3,65 km a druhý 4,8 km. Koľko kilometrov zostáva?=3.55"]],
+["📚", "Knižný klub", "Vyber si vlastnú knihu a čítaj 20 minút bez vyrušenia. Potom napíš krátku správu pre niekoho, kto knihu nepozná.", null, "Názov a autor|Aké rozhodnutie musela postava urobiť?|Čo by si na jej mieste urobil ty?|Ako by si nalákal kamaráta na čítanie bez prezradenia konca?"],
+["🔐", "Posledný zámok", "Pred návratom otvor archív stanice. Potom už nechaj expedíciu za sebou a dopraj si oddych.", "Prečítaj si pár strán knihy.|Podľa rozvrhu priprav tašku a skontroluj peračník.|Priprav si veci na ráno.|Oddýchni si pri hudbe alebo na prechádzke.|Nastav si budík a dopraj si dosť spánku."]
+]
+const $=s=>document.querySelector(s),dlg=$('dialog'),{only,pics}=JSON.parse($('#pack').textContent),src=document.documentElement.cloneNode(true)
+const date=i=>new Date(Date.UTC(2026,11,23+i)),key=i=>date(i).toISOString().slice(0,10),today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Bratislava'}),names='Po Ut St Št Pi So Ne'.split(' '),label=i=>names[(i+2)%7]+' '+date(i).getUTCDate()+'. '+(i<9?12:1)+'.'
+let done=[],url
+try{done=JSON.parse(localStorage.sever62627||'[]')}catch{}
+function render(){
+let t=today(),n=days.findIndex((_,i)=>key(i)>t)
+$('#note').textContent=n===0?'Prvé okienko sa otvorí 23. decembra.':n<0?'Všetky okienka sú otvorené.':('Dnes je '+label(n-1)+' • '+days[n-1][1])
+$('#grid').innerHTML=names.map(x=>'<strong>'+x+'</strong>').join('')+'<div></div><div></div>'
+days.forEach(([icon,title],i)=>{
+let b=document.createElement('button'),locked=key(i)>t
+b.className='day '+(done.includes(i)?'done ': '')+(key(i)===t?'today':'')
+b.setAttribute('aria-disabled',locked)
+b.innerHTML='<span>'+(locked?'🔒':done.includes(i)?'✓':'')+'</span><b>'+date(i).getUTCDate()+'.</b><small>'+(i<9?'dec':'jan')+'</small><i>'+icon+'</i><small>'+title+'</small>'
+b.title=label(i);b.onclick=()=>key(i)>today()?$('#note').textContent='Toto okienko sa otvorí '+label(i):openDay(i)
+$('#grid').append(b)})
+$('progress').value=done.length;$('#score').textContent=done.length+' / 19'
+}
+function openDay(i){
+let [icon,title,intro,list,fields,quiz]=days[i],w=$('#work')
+$('#stamp').textContent=label(i)+' '+date(i).getUTCFullYear()
+$('h2').textContent=icon+' '+title
+w.innerHTML='<p>'+intro+'</p>'
+function add(html){w.insertAdjacentHTML('beforeend',html)}
+if(list)list.split('|').forEach(x=>add('<label><input type=checkbox> '+x+'</label>'))
+if(fields)fields.split('|').forEach(x=>add('<label>'+x+'<textarea rows=2></textarea></label>'))
+$('#finish').hidden=[4,5,6,7,12,14,16,18].includes(i)
+if(i===4)panel(add)
+if(i===15)badge(add)
+if(i===18)safe(add)
+if(i===8){
+add('<button id="roll">Hodiť kockou</button><section id="card" role="status">?</section>')
+$('#roll').onclick=()=>$('#card').textContent=list.split('|')[Math.floor(Math.random()*6)]
+}
+if(banks[i])reading(add,i)
+if(i===5||i===16)mathPractice(i,quiz,add)
+else if(pics[i]){
+if(i===14)add('<h3>Mapy stôp</h3><p>Spoj rovnaké obrázky po políčkach vodorovne a zvislo. Cesty sa nesmú pretínať. Pre každú dvojicu použi inú farbu.</p>')
+draw(i,add)
+}
+if(only===null){
+const link=$('#save'),token=Symbol()
+link.token=token;link.removeAttribute('href');link.textContent='Pripravujem aktivitu…'
+function makeFile(image){
+if(link.token!==token)return
+link.textContent='Stiahnuť čistú aktivitu'
+let copy=src.cloneNode(true)
+copy.querySelector('#pack').textContent=JSON.stringify({only:i,pics:{[i]:image}})
+if(url)URL.revokeObjectURL(url)
+url=URL.createObjectURL(new Blob(['<!doctype html>'+copy.outerHTML],{type:'text/html;charset=utf-8'}))
+$('#save').href=url;$('#save').download=key(i)+'.html';$('#save').title='Samostatná aktivita bez vyplnených odpovedí'
+}
+if(!pics[i])makeFile()
+else fetch(pics[i]).then(r=>{if(!r.ok)throw Error();return r.blob()}).then(b=>{let reader=new FileReader();reader.onload=()=>makeFile(reader.result);reader.readAsDataURL(b)}).catch(()=>{if(link.token===token){link.textContent='Stiahnuť obrázok';link.href=pics[i];link.download=key(i)+'.jpg'}})
+$('#finish').onclick=()=>{if(!done.includes(i))done.push(i);try{localStorage.sever62627=JSON.stringify(done)}catch{}dlg.close();render()}
+dlg.showModal()}else dlg.show()
+dlg.scrollTop=0
+}
+function panel(add){
+add('<div id="lights"></div><p id="steps" role="status"></p><button id="restart">Od začiatku</button> <button id="undoMove">Vrátiť ťah</button><details><summary>Potrebujem nápovedu</summary>Skús najprv ľavý horný roh. Potom stred a napokon jedno pole v dolnom rade.</details><div class="paper">Na papieri si pri každom ťahu nakresli novú mriežku. Plný kruh znamená zapnuté svetlo.</div>')
+let history=[],state=Array(9).fill(true)
+function flip(j){for(let k=0;k<9;k++)if(Math.abs(j%3-k%3)+Math.abs(Math.floor(j/3)-Math.floor(k/3))<=1)state[k]=!state[k]}
+function paint(){
+let won=state.every(Boolean)
+$('#finish').hidden=!won
+$('#steps').textContent=won?'Stanica svieti! Počet ťahov – '+history.length:'Zapnuté svetlá – '+state.filter(Boolean).length+' z 9 • Ťahy – '+history.length
+$('#lights').innerHTML=''
+state.forEach((v,j)=>{let b=document.createElement('button');b.textContent=v?'●':'○';b.disabled=won;b.setAttribute('aria-pressed',v);b.setAttribute('aria-label','Svetlo '+(j+1));b.onclick=()=>{history.push(j);flip(j);paint()};$('#lights').append(b)})
+}
+$('#restart').onclick=()=>{history=[];state.fill(true);[0,4,7].forEach(flip);paint()}
+$('#undoMove').onclick=()=>{if(history.length){flip(history.pop());paint()}}
+$('#restart').click()
+}
+function badge(add){
+add('<div id="inks"></div><div id="badge"></div><p id="dots"></p><button id="resetBadge">Vyčistiť</button> <button id="badgeJpg">Uložiť znak ako JPG</button><div class="paper">Do mriežky nakresli svoj znak.</div>')
+let colors=['#142943','#53e0ca','#ffbf55','#f8f5e9','#ff6f69'],ink=1,board=Array(144).fill(0)
+colors.forEach((c,j)=>{let b=document.createElement('button');b.style.background=c;b.setAttribute('aria-label',['Guma','Tyrkysová','Zlatá','Biela','Červená'][j]);b.onclick=()=>{ink=j;[...$('#inks').children].forEach((el,k)=>el.textContent=j===k?'✓':'')};$('#inks').append(b)})
+$('#inks').children[1].click()
+function count(){let n=board.filter(Boolean).length;$('#dots').textContent='Vyfarbené políčka – '+n+' zo 144'+(n===48?' • Presne tretina!':'')}
+board.forEach((_,j)=>{let b=document.createElement('button');b.setAttribute('aria-label','Políčko '+(j+1));b.onclick=()=>{board[j]=ink;b.style.background=colors[ink];count()};$('#badge').append(b)})
+$('#resetBadge').onclick=()=>{board.fill(0);[...$('#badge').children].forEach(b=>b.style.background=colors[0]);count()}
+$('#badgeJpg').onclick=()=>{let c=document.createElement('canvas');c.width=c.height=720;let ctx=c.getContext('2d');board.forEach((v,j)=>{ctx.fillStyle=colors[v];ctx.fillRect(j%12*60,Math.floor(j/12)*60,60,60)});let a=document.createElement('a');a.download='sever-6.jpg';a.href=c.toDataURL('image/jpeg',.92);a.click()}
+count()
+}
+function safe(add){
+add('<section><b>Zámok archívu • štyri číslice</b><ol><li>Prvá číslica je počet strán trojuholníka.</li><li>Druhá je dvojnásobkom prvej.</li><li>Tretia je počet vrcholov kocky.</li><li>Súčet všetkých štyroch číslic je 21.</li></ol><form id="safe"><input type="text" inputmode="numeric" maxlength="4" placeholder="– – – –" aria-label="Štvormiestny kód"><button>Odomknúť</button></form><p id="reward" role="status"></p></section>')
+$('#safe').onsubmit=e=>{e.preventDefault();let ok=$('#safe input').value==='3684';$('#reward').textContent=ok?'✦ Archív otvorený! Získavaš odznak prieskumníka stanice Sever 6.':'Zámok drží. Skontroluj poradie číslic a ich súčet.';$('#finish').hidden=!ok}
+}
+const banks={
+6:[
+['V ktorej možnosti sú všetky slová napísané správne?','bystrý, výskum, myšlienka','bystrí, výskum, mišlienka','bistrý, výskum, myšlienka'],
+['Doplň vetu „Na hrebeni stáli dvaja … turisti.“','skúsení','skúsený','skúseny'],
+['Aký pád má slovo „stanice“ v spojení „vrátili sa zo stanice“?','Genitív.','Akuzatív.','Lokál.'],
+['Urči tvar slova „vlkom“ vo vete „Stopy patrili trom vlkom.“','Mužský rod, množné číslo, datív.','Mužský rod, jednotné číslo, inštrumentál.','Mužský rod, množné číslo, lokál.'],
+['Podľa ktorého vzoru sa skloňuje slovo „vysielačka“?','žena','ulica','dlaň'],
+['Nájdi vzťahové prídavné meno.','horský','prudký','tichý'],
+['Ktorá možnosť správne stupňuje slovo „dobrý“?','dobrý – lepší – najlepší','dobrý – dobrejší – najdobrejší','dobrý – lepší – najviac dobrý'],
+['Ktoré slovo je zámenom vo vete „Naša výprava dnes vyráža.“?','Naša','dnes','výprava'],
+['Ktoré sloveso je v rozkazovacom spôsobe?','Zapíš!','Zapíšem.','Zapísal by som.'],
+['Kde je prirovnanie?','Sneh sa ligotal ako sklo.','Vietor spieval.','Les mlčal.'],
+['Kde autor použil zosobnenie?','Hmla objala dolinu.','Dolina bola plná hmly.','Hmla bola hustá ako mlieko.'],
+['Ktorá veta je vhodná do vecného záznamu o počasí?','O ôsmej ráno napadli tri centimetre snehu.','Obloha nám poslala perinu.','Konečne poriadna zima!']
+],
+7:[
+['Na mape je sever hore. Kam smeruješ, ak ideš šikmo vpravo nahor?','Na severovýchod.','Na severozápad.','Na juhovýchod.'],
+['Mierka je 1 : 50 000. Čo predstavuje 1 cm na mape?','500 m','50 m','5 km'],
+['Trasa má na tej istej mape 6 cm. Aká je dlhá v skutočnosti?','3 km','30 km','300 m'],
+['Chata leží vo výške 870 m, vrchol vo výške 1 235 m. Aký je rozdiel výšok?','365 m','465 m','335 m'],
+['Čo spája jedna vrstevnica?','Miesta s rovnakou nadmorskou výškou.','Všetky vrcholy pohoria.','Miesta s rovnakou teplotou.'],
+['Čo prezrádzajú vrstevnice tesne vedľa seba pri rovnakom výškovom kroku?','Strmší svah.','Miernejší svah.','Severnú stranu kopca.'],
+['Ktorá pomyselná čiara delí Zem na severnú a južnú pologuľu?','Rovník.','Nultý poludník.','Obratník Raka.'],
+['V ktorej časti Afriky leží Sahara?','Na severe.','Na juhu.','Pri južnom cípe.'],
+['Do ktorého mora sa vlieva Níl?','Do Stredozemného.','Do Červeného.','Do Čierneho.'],
+['Z tábora prejdeš 3 km na východ, 2 km na sever a 3 km na západ. Kde si vzhľadom na tábor?','2 km severne.','2 km južne.','3 km východne.']
+],
+12:[
+['Prečo sa výprava vrátila na stanicu?','Chcela dokončiť výstavu.','Hľadala strateného turistu.','Prišla opraviť lanovku.',1],
+['Aký okamih mal zachytávať posledný záber?','Prvé ranné svetlo na hrebeni.','Poludňajší tieň stožiara.','Večerné rozsvietenie chaty.',1],
+['Ktorý údaj vyvolal prvú pochybnosť o fotografii?','Čas 18.12 na displeji.','Číslo stanice.','Dátum výstavy.',2],
+['Prečo bol modrý pás na plote dôležitý?','Pomohol určiť, na ktorú stranu mieril objektív.','Ukázal presný čas.','Označoval miesto nálezu fotoaparátu.',3],
+['Ktorým smerom sa pozeral fotograf?','Na východ.','Na západ.','Na sever.',3],
+['Čo znamená, že Lea „nechcela šiť záver horúcou ihlou“?','Nechcela rozhodnúť unáhlene.','Chcela opraviť poškodenú fotografiu.','Bála sa dotknúť prístroja.',4],
+['Čo umožnilo porovnať dva rôzne údaje o čase tej istej udalosti?','Záber rozsvieteného nápisu a zápis správcu.','Farba oblohy a dĺžka tieňa.','Dve fotografie plota.',5],
+['O koľko sa čas fotoaparátu líšil od času na stanici?','Bol o 11 hodín vpredu.','Bol o 11 hodín pozadu.','Bol o 12 hodín vpredu.',5],
+['Kedy podľa výpočtu vznikol sporný záber?','O 7.12.','O 6.12.','O 7.42.',6],
+['Na akom predpoklade stojí tento výpočet?','Medzi zábermi sa nastavenie času nezmenilo.','Oba zábery vznikli v tej istej minúte.','Slnko vychádza každý deň rovnako.',6],
+['Čo by najviac spochybnilo ich výpočet?','Záznam, že niekto medzi snímkami prestavil hodiny prístroja.','Informácia, že plot natreli pred rokom.','Správa o popoludňajšom snežení.',6],
+['Čím sa líši záverečný popis fotografie od pôvodného?','Priznáva neistotu a uvádza dôvod odhadu.','Označuje autora za klamára.','Tvrdí, že na fotografii je západ slnka.',7]
+],
+14:[
+['Na snehu sú odtlačky labiek. Ktorá veta je priame pozorovanie?','Vidím štyri odtlačky vedľa seba.','Zviera utekalo pred líškou.','Zviera bolo hladné.'],
+['Ktorý organizmus si vytvára organické látky fotosyntézou?','Smrek.','Hríb.','Veverička.'],
+['Ktorý reťazec ukazuje tok potravy od zdroja ku konzumentovi?','Semeno → myš → sova.','Sova → myš → semeno.','Myš → semeno → sova.'],
+['Kto v lese pomáha rozkladať odumreté zvyšky rastlín?','Huby a baktérie.','Iba vtáky.','Iba zelené rastliny.'],
+['Čo patrí medzi neživé zložky lesného prostredia?','Slnečné svetlo.','Mach.','Podhubie.'],
+['Ktorá drevina na zimu zhadzuje ihličie?','Smrekovec opadavý.','Smrek obyčajný.','Borovica lesná.'],
+['Prečo môže byť sneh pod stromom plytší než na lúke?','Časť snehu zachytili konáre.','Pod stromami nikdy nemrzne.','Stromy premieňajú sneh na kyslík.'],
+['Ako najlepšie porovnáš výšku snehu v lese a na lúke?','V rovnaký deň zmeriam viac miest v oboch prostrediach.','V lese meriam dnes a na lúke po odmäku.','Vyberiem iba najhlbší závej v lese.'],
+['Merania sú 8, 10 a 12 cm. Aký je ich aritmetický priemer?','10 cm','12 cm','30 cm'],
+['V jednej doline si nevidel ani jednu srnu. Čo môžeš tvrdiť s istotou?','Počas pozorovania som srnu nezazrel.','V doline nežijú srny.','Všetky srny odišli do iného lesa.']
+]}
+const position={}
+function reading(add,i){
+const paragraphs=i===12?[
+'Na stanici Sever 6 sa pred rokmi merala výška snehu. Teraz v nej mal vzniknúť malý priestor na výstavy. Lea s bratom Adamom sa tam vrátili dokončiť prvú z nich. Na stene viselo jedenásť fotografií. Dvanásty rám bol ešte prázdny. Patril záberu prvého ranného svetla na hrebeni, ktorý pred odchodom zo stanice urobil ich starý otec.',
+'Adam zasunul pamäťovú kartu do fotoaparátu. Na displeji sa objavil tenký oranžový pás nad tmavými vrchmi. V dolnom rohu svietilo 18.12. „Tak predsa západ slnka,“ zamrmlal. „Dedko si to asi zle zapamätal.“ Na zadnej strane papierovej kópie však bolo jeho rukou napísané jediné slovo. Svitanie.',
+'Lea pristúpila k oknu. Celú terasu obopínal drevený plot. Len na jeho východnej strane bol jeden diel natretý modrou farbou. Na fotografii bolo vidno presne ten istý modrý pás aj s bielou škvrnou po odlúpenej farbe. Fotograf stál uprostred terasy a mieril priamo ponad tento diel. „Ak je to západ slnka, máme tu veľmi zvláštny východ,“ poznamenala.',
+'Adam sa zasmial. Navrhol, aby čas z popisu jednoducho vynechali. Lea však nechcela šiť záver horúcou ihlou. Čo ak nie je chybný spomienkový zápis, ale čas na prístroji? Potrebovali druhú snímku, pri ktorej by vedeli presne určiť, kedy vznikla.',
+'Na ďalšom zábere práve svietil nápis SEVER 6 nad dverami. Hodiny fotoaparátu ukazovali 18.42 toho istého dňa. Adam si spomenul na zošit správcu. V zápise s rovnakým dátumom našiel vetu: „Skúška svetelného nápisu od 7.42 do 7.43, potom odpojený na celý deň.“ Na okraji bola poznámka, že išlo o jediné rozsvietenie v ten deň.',
+'Lea nakreslila na zarosené okno dve časové osi. Na jednej vyznačila časy z fotoaparátu, na druhej čas skúšky. Medzi fotografiami uplynulo podľa prístroja tridsať minút. Ak nikto medzi zábermi neprestavil hodiny a chod prístroja bol rovnomerný, prvý záber musel vzniknúť asi pol hodiny pred skúškou.',
+'Do prázdneho rámu napokon vložili oranžový hrebeň. Pod fotografiu pripli kartičku s názvom „Svitanie, približne o 7.12 podľa záznamu o skúške nápisu“. Vedľa zavesili aj kópiu stránky zo zošita. Adam k nej pridal ceruzku a zopár čistých lístkov. „Nech si to návštevníci skúsia vypočítať sami,“ povedal. Prvú odpoveď našli ešte pred otvorením výstavy. Správca napísal na lístok veľkými písmenami: „A kto prestaví tie hodiny?“'
+]:[]
+const qs=banks[i]
+add('<div id="story">'+paragraphs.map((p,j)=>'<p id="para'+(j+1)+'"><b>'+(j+1)+'</b> '+p+'</p>').join('')+'</div><div id="reader"></div><div class="paper">'+qs.map(([q],j)=>'<div style="break-inside:avoid"><p><b>'+(j+1)+'. '+q+'</b></p>'+qs[j].slice(1,4).sort(()=>Math.random()-.5).map(x=>'□ '+x).join('　')+'</div>').join('')+'</div>')
+let j=position[i]||0,box=$('#reader')
+function go(el){el.scrollIntoView({block:'start'})}
+function show(){
+let [q,a,b,c,hint]=qs[j],opts=[a,b,c]
+for(let k=2;k>0;k--){let r=Math.floor(Math.random()*(k+1));[opts[k],opts[r]]=[opts[r],opts[k]]}
+box.innerHTML='<nav><b>Otázka '+(j+1)+' z '+qs.length+'</b><progress value="'+j+'" max="'+qs.length+'"></progress></nav><h3>'+q+'</h3>'+opts.map(s=>'<button class="choice">'+s+'</button>').join('')+'<p role="status"></p><button id="hint">Pozrieť odsek '+hint+' ↑</button> <button id="more" hidden>Ďalšia otázka →</button>'
+$('#hint').hidden=!hint;$('#hint').onclick=()=>{
+$('#returnQ')?.remove()
+let p=$('#para'+hint)
+p.insertAdjacentHTML('afterend','<button id="returnQ">Späť k otázke ↓</button>')
+$('#returnQ').onclick=()=>go(box);go(p)
+}
+let choices=box.querySelectorAll('.choice')
+choices.forEach(btn=>btn.onclick=()=>{
+let status=box.querySelector('[role=status]')
+btn.disabled=true
+if(btn.textContent!==a){btn.classList.add('retry');status.textContent=hint?'Skús to ešte raz. Pomôže ti odsek '+hint+'.':'Skús to ešte raz.';return}
+btn.classList.add('right');choices.forEach(b=>b.disabled=true)
+$('#returnQ')?.remove();$('#hint').hidden=true
+box.querySelector('progress').value=j+1
+let last=j+1===qs.length
+position[i]=last?0:j+1
+status.textContent=last?'Výborne! Všetky odpovede sú správne.':'✓ Správne!'
+$('#more').hidden=false
+if(last){$('#finish').hidden=false;$('#more').textContent='Skúsiť znova'}
+$('#more').onclick=()=>{j=position[i];$('#finish').hidden=true;show();go(last&&i===12?$('#story'):box)}
+$('#more').focus()
+})
+}
+show()
+if(i===12)$('#jump').onclick=()=>go(box)
+}
+
+const mathProgress={}
+function mathPractice(i,quiz,add){
+add('<div id="mathStep"></div><div class="paper">'+quiz.map((q,j)=>'<div class="mathSheet"><b>'+(j+1)+'. '+q.split('=')[0]+'</b> ________<div></div></div>').join('')+'</div>')
+const box=$('#mathStep')
+let j=mathProgress[i]||0
+function show(){
+let [question,answer]=quiz[j].split('=')
+box.innerHTML='<b>Úloha '+(j+1)+' z '+quiz.length+'</b> <progress max="'+quiz.length+'" value="'+j+'"></progress><h3 id="mathQ"></h3><form id="mathForm"><input aria-label="Výsledok" placeholder="Výsledok" inputmode="decimal" autocomplete="off"><button type="submit">Skontrolovať</button><output aria-live="polite"></output></form><b>Pomocné výpočty</b>'
+$('#mathQ').textContent=question
+draw(i,html=>box.insertAdjacentHTML('beforeend',html))
+const form=$('#mathForm'),input=form.querySelector('input'),status=form.querySelector('output'),btn=form.querySelector('button')
+input.oninput=()=>{status.textContent='';input.removeAttribute('aria-invalid')}
+form.onsubmit=e=>{
+e.preventDefault()
+if(input.readOnly){
+if(j+1===quiz.length){j=0;$('#finish').hidden=true}else j++
+mathProgress[i]=j
+show()
+if(only===null)dlg.scrollTop=0
+else box.scrollIntoView({block:'start'})
+return
+}
+let value=input.value.trim().replace(',','.')
+if(!/^\d+(\.\d+)?$/.test(value)||Number(value)!==Number(answer)){
+input.setAttribute('aria-invalid','true')
+status.textContent=input.value.trim()?'Skús to znova. Pomocný výpočet zostal na ploche.':'Najprv napíš výsledok.'
+input.focus();input.select();return
+}
+input.readOnly=true
+box.querySelector('progress').value=j+1
+const last=j+1===quiz.length
+mathProgress[i]=last?0:j+1
+btn.textContent=last?'Precvičiť znova':'Ďalšia úloha →'
+status.textContent=last?'Výborne! Všetkých '+quiz.length+' úloh máš správne.':'✓ Správne!'
+if(last)$('#finish').hidden=false
+btn.focus()
+}
+}
+show()
+}
+function draw(i,add){
+add('<div id="bar"><input type=color value="#de334d" aria-label="Farba"><input aria-label="Hrúbka" type=range min=3 max=55 value=9 style="width:80px"><button id="undo">Späť</button><button id="clear">Odznova</button><button id="zoom">Zväčšiť</button><button id="png">Uložiť JPG</button></div><article><canvas></canvas></article>')
+let c=$('canvas'),ctx=c.getContext('2d'),img=new Image,lines=[],active=false
+function paint(){
+ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height)
+if(i===5||i===16){
+ctx.strokeStyle='#c9dfea';ctx.lineWidth=1
+for(let x=0;x<c.width;x+=60)for(let y=0;y<c.height;y+=60)ctx.strokeRect(x,y,60,60)
+}else if(i!==15)ctx.drawImage(img,0,0)
+else for(let y=0;y<10;y++)for(let x=0;x<8;x++)if(cell(x,y))for(let j of [x,16-x]){ctx.strokeStyle='#7fa4ad';ctx.lineWidth=2;ctx.strokeRect(j*40,y*40,40,40)}
+for(let [color,size,points] of lines){
+ctx.strokeStyle=ctx.fillStyle=color;ctx.lineWidth=size;ctx.lineCap=ctx.lineJoin='round'
+if(i===15){let [x,y]=points[0];for(let j of [x,16-x])ctx.fillRect(j*40+1,y*40+1,38,38)}
+else{ctx.beginPath();for(let [x,y] of points)ctx.lineTo(x,y);ctx.stroke()}}}
+function cell(x,y){return ['00111000','01111100','11111110','11111110','11111110','11111111','11111111','01111110','01111100','01111100'][y]?.[x]==='1'}
+if(i===5||i===16){c.width=1200;c.height=600;$('input[type=color]').value='#174677';$('input[type=range]').value=5;c.setAttribute('aria-label','Štvorčekový papier na pomocné výpočty');paint()}else if(i===15){c.width=680;c.height=400;paint()}else{img.onload=()=>{c.width=img.width;c.height=img.height;paint()};img.src=pics[i]}
+function pos(e){let r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
+c.onpointerdown=e=>{let [x,y]=pos(e)
+if(i===15){x=Math.floor(x/40);y=Math.floor(y/40);if(!cell(x,y))return}
+else{active=true;c.setPointerCapture(e.pointerId)}
+lines.push([$('input[type=color]').value,+$('input[type=range]').value,[[x,y],[x+.01,y]]]);paint()}
+c.onpointermove=e=>{if(active){lines.at(-1)[2].push(pos(e));paint()}}
+c.onlostpointercapture=()=>active=false
+$('#undo').onclick=()=>{lines.pop();paint()};$('#clear').onclick=()=>{lines=[];paint()}
+$('#zoom').onclick=e=>{c.style.width=c.style.width?'':'200%';e.target.textContent=c.style.width?'Zmenšiť':'Zväčšiť'}
+$('#png').onclick=()=>{let a=document.createElement('a');a.download=key(i)+'.jpg';a.href=c.toDataURL('image/jpeg',0.86);a.click()}
+}
+$('#close').onclick=()=>dlg.close()
+if(only===null){
+$('#snow').innerHTML=Array.from({length:95},()=>'<circle cx="'+Math.random()*1200+'" cy="'+Math.random()*95+'" r="'+(1+Math.random()*2)+'"/>').join('')
+render();let last=today();setInterval(()=>{if(last!==today()){last=today();render()}},10000)
+}else{document.body.className='single';openDay(only)}
+</script></html>
+
+
